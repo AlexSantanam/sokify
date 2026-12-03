@@ -2355,7 +2355,8 @@
             estado: 'activo_prueba_3_meses',
             fechaCreacion: firebase.firestore.FieldValue.serverTimestamp(),
             ownerUids: uid ? [uid] : [],
-            trialEndsAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString()
+            // Trial de 30 días (decisión 2026-12-03). Las reglas rechazan un fin de trial más lejano.
+            trialEndsAt: firebase.firestore.Timestamp.fromMillis(Date.now() + 30 * 24 * 60 * 60 * 1000)
           }, { merge: true });
         } catch (dbErr) {
           console.warn('Nota: Guardado local listo, sincronizando Firestore...', dbErr);

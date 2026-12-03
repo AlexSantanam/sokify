@@ -146,7 +146,7 @@
       </form>
       <div class="pt-2 text-center text-xs space-y-2">
         <a href="/#probar" class="text-brand-600 font-extrabold hover:text-brand-700 hover:underline block">
-          ¿No tienes cuenta? Regístrate y obtén 3 Meses Gratis &rarr;
+          ¿No tienes cuenta? Regístrate y prueba 30 días gratis &rarr;
         </a>
         <p class="text-[11px] text-slate-400">Software de Gestión y Ventas Zokify · Acceso Seguro</p>
       </div>
@@ -9506,7 +9506,7 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
       <!-- Banner de Oferta Exclusiva -->
       <div class="bg-[#0b1b36] text-white py-2.5 px-4 text-center text-xs sm:text-sm font-medium flex items-center justify-center gap-2 shadow-inner">
         <span>🎉</span>
-        <span><strong>¡Promoción de Lanzamiento!</strong> <strong>3 MESES A COSTO $0</strong> en todos los planes. Plan Esencial $5.900/mes ($39.900/año) · Plan Avanzado $15.900/mes ($69.900/año) · Plan Pro $24.900/mes ($119.900/año).</span>
+        <span><strong>¡Promoción de Lanzamiento!</strong> <strong>30 DÍAS GRATIS</strong> al registrarte. Plan Esencial $5.900/mes · Plan Avanzado $15.900/mes · Plan Pro $24.900/mes. Pago anual: paga 10 meses y recibe 12.</span>
       </div>
 
       <!-- CONTENEDOR PRINCIPAL -->
@@ -9534,7 +9534,7 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
               </span>
               <span class="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                 <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                CRM para gestión de clientes
+                0% de comisión por pedido
               </span>
             </div>
           </div>
@@ -9542,24 +9542,24 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
           <!-- Cuadrícula de 3 Planes Oficiales -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch max-w-6xl mx-auto">
             
-            <!-- PLAN 1: PLAN ESENCIAL ($5.900/MES o $39.900/AÑO) -->
+            <!-- PLAN 1: PLAN ESENCIAL ($5.900/MES o $59.000/AÑO) -->
             <div class="bg-white rounded-2xl border-2 border-emerald-500 p-6 flex flex-col justify-between shadow-sm hover:shadow-lg transition relative bg-gradient-to-b from-emerald-50/40 to-white">
               <div class="absolute -top-3.5 left-6">
                 <span class="bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
-                  🎁 3 MESES A COSTO $0
+                  🌱 PARA EMPEZAR
                 </span>
               </div>
               <div class="space-y-4">
                 <div>
                   <h3 class="text-2xl font-black text-slate-900">Plan Esencial</h3>
-                  <p class="text-xs text-slate-500 mt-1 min-h-[32px]">Ideal para iniciar y digitalizar tus pedidos sin comisiones.</p>
+                  <p class="text-xs text-slate-500 mt-1 min-h-[32px]">Para carritos, food trucks y locales que parten.</p>
                 </div>
                 <div class="space-y-2.5">
                   <div class="inline-flex items-center gap-1.5 bg-emerald-100/80 border border-emerald-300 text-emerald-800 px-2.5 py-1 rounded-lg text-[11px] font-black">
-                    <span>✨ Primeros 3 meses: $0 (90 días gratis)</span>
+                    <span>✨ 30 días gratis al registrarte</span>
                   </div>
                   <div>
-                    <span class="text-[10px] uppercase font-bold text-slate-400 block">Luego Mensual:</span>
+                    <span class="text-[10px] uppercase font-bold text-slate-400 block">Mensual:</span>
                     <div class="flex items-baseline gap-1">
                       <span class="text-3xl font-black text-slate-900 font-mono">$ 5.900</span>
                       <span class="text-xs font-semibold text-slate-500">/mes</span>
@@ -9568,37 +9568,36 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
                   <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
                     <div class="flex items-center justify-between">
                       <span class="text-[10px] font-black uppercase text-emerald-800">Plan Anual Esencial</span>
-                      <span class="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">Ahorra 44%</span>
+                      <span class="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">2 meses gratis</span>
                     </div>
                     <div class="flex items-baseline gap-1 mt-0.5">
-                      <span class="text-xl font-black text-emerald-700 font-mono">$ 39.900</span>
+                      <span class="text-xl font-black text-emerald-700 font-mono">$ 59.000</span>
                       <span class="text-[11px] font-semibold text-emerald-700">/año</span>
                     </div>
-                    <p class="text-[10px] text-emerald-700 font-bold">Equivale a $ 3.325 al mes</p>
+                    <p class="text-[10px] text-emerald-700 font-bold">Equivale a $ 4.917 al mes</p>
                   </div>
                 </div>
                 <div class="space-y-2">
-                  <button onclick="seleccionarPlanCheckout('Plan Esencial', 3325, 5900, '3 primeros meses $0 · Luego $5.900/mes o $39.900/año')" class="w-full py-3 px-4 rounded-xl font-black text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/20 transition">
-                    Elegir Plan Esencial ($5.900/mes o $39.900/año)
-                  </button>
-                  <button onclick="activarTrialTresMeses()" class="w-full py-2 px-3 rounded-xl font-bold text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">
-                    Activar 3 Meses Gratis ($0)
+                  <button onclick="seleccionarPlanCheckout('Plan Esencial', 4917, 5900, '$5.900/mes o $59.000/año')" class="w-full py-3 px-4 rounded-xl font-black text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/20 transition">
+                    Elegir Plan Esencial
                   </button>
                 </div>
                 <div class="pt-4 border-t border-slate-100 space-y-2.5 text-xs text-slate-700 font-medium">
-                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span><strong>3 primeros meses a costo $0</strong></span></div>
-                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Menú Digital QR Ilimitado</span></div>
-                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Punto de Venta POS esencial</span></div>
-                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>0% de comisiones por pedido</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span class="font-bold text-slate-900">Menú digital QR y página de bienvenida</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Pedidos directos con 0% de comisión</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Punto de venta (POS) básico</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Productos, categorías e importación de menú</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Códigos QR, enlaces y reportes básicos</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Soporte por correo</span></div>
                 </div>
               </div>
             </div>
 
-            <!-- PLAN 2: PLAN AVANZADO ($15.900/MES o $69.900/AÑO) -->
+            <!-- PLAN 2: PLAN AVANZADO ($15.900/MES o $159.000/AÑO) -->
             <div class="bg-white rounded-2xl border-2 border-purple-600 p-6 flex flex-col justify-between shadow-xl relative transition scale-105 z-10 bg-gradient-to-b from-purple-50/60 to-white">
               <div class="absolute -top-3.5 right-6">
                 <span class="bg-purple-600 text-white text-[10px] font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
-                  ⭐ MÁS ELEGIDO · 3 MESES GRATIS
+                  ⭐ MÁS ELEGIDO
                 </span>
               </div>
               <div class="space-y-4">
@@ -9608,10 +9607,10 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
                 </div>
                 <div class="space-y-2.5">
                   <div class="inline-flex items-center gap-1.5 bg-purple-100/80 border border-purple-300 text-purple-900 px-2.5 py-1 rounded-lg text-[11px] font-black">
-                    <span>✨ Primeros 3 meses: $0 (90 días gratis)</span>
+                    <span>✨ 30 días gratis al registrarte</span>
                   </div>
                   <div>
-                    <span class="text-[10px] uppercase font-bold text-slate-400 block">Luego Mensual:</span>
+                    <span class="text-[10px] uppercase font-bold text-slate-400 block">Mensual:</span>
                     <div class="flex items-baseline gap-1">
                       <span class="text-3xl font-black text-slate-900 font-mono">$ 15.900</span>
                       <span class="text-xs font-semibold text-slate-500">/mes</span>
@@ -9620,50 +9619,50 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
                   <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200">
                     <div class="flex items-center justify-between">
                       <span class="text-[10px] font-black uppercase text-purple-900">Plan Anual Avanzado</span>
-                      <span class="text-[10px] font-bold bg-purple-600 text-white px-2 py-0.5 rounded-full">Ahorra 63%</span>
+                      <span class="text-[10px] font-bold bg-purple-600 text-white px-2 py-0.5 rounded-full">2 meses gratis</span>
                     </div>
                     <div class="flex items-baseline gap-1 mt-0.5">
-                      <span class="text-xl font-black text-purple-700 font-mono">$ 69.900</span>
+                      <span class="text-xl font-black text-purple-700 font-mono">$ 159.000</span>
                       <span class="text-[11px] font-semibold text-purple-700">/año</span>
                     </div>
-                    <p class="text-[10px] text-emerald-700 font-bold">⚡ Equivale a solo $ 5.825 al mes</p>
+                    <p class="text-[10px] text-emerald-700 font-bold">Equivale a $ 13.250 al mes</p>
                   </div>
                 </div>
                 <div class="space-y-2">
-                  <button onclick="seleccionarPlanCheckout('Plan Avanzado', 5825, 15900, '3 primeros meses $0 · Luego $15.900/mes o $69.900/año')" class="w-full py-3 px-4 rounded-xl font-black text-xs bg-purple-600 hover:bg-purple-700 text-white shadow-lg shadow-purple-500/25 transition">
-                    Elegir Plan Avanzado ($15.900/mes o $69.900/año)
-                  </button>
-                  <button onclick="activarTrialTresMeses()" class="w-full py-2 px-3 rounded-xl font-bold text-[11px] bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 transition">
-                    Activar 3 Meses Gratis ($0)
+                  <button onclick="seleccionarPlanCheckout('Plan Avanzado', 13250, 15900, '$15.900/mes o $159.000/año')" class="w-full py-3 px-4 rounded-xl font-black text-xs bg-purple-600 hover:bg-purple-700 text-white shadow-lg shadow-purple-500/25 transition">
+                    Elegir Plan Avanzado
                   </button>
                 </div>
                 <div class="pt-4 border-t border-slate-100 space-y-2.5 text-xs text-slate-700 font-medium">
-                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span class="font-bold text-slate-900">3 primeros meses a costo $0</span></div>
-                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Todo el Plan Esencial + Cocina KDS en vivo</span></div>
-                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>POS completo, arqueo de caja e inventario</span></div>
-                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Soporte directo WhatsApp</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span class="font-bold text-slate-900">Todo el Plan Esencial</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>POS completo, mesas, salón y propinas</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Cocina KDS con sonido e impresión de comandas</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Delivery propio por zonas</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Inventario, stock y códigos de barras</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Arqueo de caja, finanzas y reportes</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Soporte por WhatsApp</span></div>
                 </div>
               </div>
             </div>
 
-            <!-- PLAN 3: PLAN PRO ($24.900/MES o $119.900/AÑO) -->
+            <!-- PLAN 3: PLAN PRO ($24.900/MES o $249.000/AÑO) -->
             <div class="bg-white rounded-2xl border-2 border-slate-900 p-6 flex flex-col justify-between shadow-sm hover:shadow-lg transition relative">
               <div class="absolute -top-3.5 left-6">
                 <span class="bg-slate-900 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
-                  🚀 3 MESES GRATIS · FULL PRO
+                  👑 PARA CRECER
                 </span>
               </div>
               <div class="space-y-4">
                 <div>
                   <h3 class="text-2xl font-black text-slate-900">Plan Pro</h3>
-                  <p class="text-xs text-slate-500 mt-1 min-h-[32px]">Máxima potencia, automatización avanzada y soporte VIP 24/7.</p>
+                  <p class="text-xs text-slate-500 mt-1 min-h-[32px]">Para locales con alto volumen que quieren fidelizar y crecer.</p>
                 </div>
                 <div class="space-y-2.5">
                   <div class="inline-flex items-center gap-1.5 bg-emerald-100/80 border border-emerald-300 text-emerald-800 px-2.5 py-1 rounded-lg text-[11px] font-black">
-                    <span>✨ Primeros 3 meses: $0 (90 días gratis)</span>
+                    <span>✨ 30 días gratis al registrarte</span>
                   </div>
                   <div>
-                    <span class="text-[10px] uppercase font-bold text-slate-400 block">Luego Mensual:</span>
+                    <span class="text-[10px] uppercase font-bold text-slate-400 block">Mensual:</span>
                     <div class="flex items-baseline gap-1">
                       <span class="text-3xl font-black text-slate-900 font-mono">$ 24.900</span>
                       <span class="text-xs font-semibold text-slate-500">/mes</span>
@@ -9672,28 +9671,26 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
                   <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-300">
                     <div class="flex items-center justify-between">
                       <span class="text-[10px] font-black uppercase text-slate-800">Plan Anual Pro</span>
-                      <span class="text-[10px] font-bold bg-slate-900 text-white px-2 py-0.5 rounded-full">Ahorra 60%</span>
+                      <span class="text-[10px] font-bold bg-slate-900 text-white px-2 py-0.5 rounded-full">2 meses gratis</span>
                     </div>
                     <div class="flex items-baseline gap-1 mt-0.5">
-                      <span class="text-xl font-black text-slate-900 font-mono">$ 119.900</span>
+                      <span class="text-xl font-black text-slate-900 font-mono">$ 249.000</span>
                       <span class="text-[11px] font-semibold text-slate-700">/año</span>
                     </div>
-                    <p class="text-[10px] text-emerald-700 font-bold">Equivale a $ 9.990 al mes</p>
+                    <p class="text-[10px] text-emerald-700 font-bold">Equivale a $ 20.750 al mes</p>
                   </div>
                 </div>
                 <div class="space-y-2">
-                  <button onclick="seleccionarPlanCheckout('Plan Pro', 9990, 24900, '3 primeros meses $0 · Luego $24.900/mes o $119.900/año')" class="w-full py-3 px-4 rounded-xl font-black text-xs bg-slate-900 hover:bg-slate-800 text-white shadow-md transition">
-                    Elegir Plan Pro ($24.900/mes o $119.900/año)
-                  </button>
-                  <button onclick="activarTrialTresMeses()" class="w-full py-2 px-3 rounded-xl font-bold text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition">
-                    Activar 3 Meses Gratis ($0)
+                  <button onclick="seleccionarPlanCheckout('Plan Pro', 20750, 24900, '$24.900/mes o $249.000/año')" class="w-full py-3 px-4 rounded-xl font-black text-xs bg-slate-900 hover:bg-slate-800 text-white shadow-md transition">
+                    Elegir Plan Pro
                   </button>
                 </div>
                 <div class="pt-4 border-t border-slate-100 space-y-2.5 text-xs text-slate-700 font-medium">
-                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span class="font-bold text-slate-900">3 primeros meses a costo $0</span></div>
-                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Todo el Plan Avanzado sin límites</span></div>
-                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Multi-caja, CRM de clientes y reportes Pro</span></div>
-                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Soporte VIP 24/7 + migración de carta</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span class="font-bold text-slate-900">Todo el Plan Avanzado</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>CRM de clientes con exportación a Excel</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Cupones y campañas por WhatsApp (envío asistido)</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Reportes de ventas exportables</span></div>
+                  <div class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>Soporte prioritario por WhatsApp + migración de carta</span></div>
                 </div>
               </div>
             </div>
@@ -9970,8 +9967,8 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
               <p class="text-[11px] text-emerald-700 font-semibold flex items-center justify-center gap-1.5"><svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span>Incluye Dominio .com GRATIS por 1 año</span></p>
             </label>
 
-            <!-- SEMESTRAL -->
-            <label class="cursor-pointer bg-white rounded-2xl border border-slate-200 p-5 space-y-3 relative hover:border-slate-300 transition block">
+            <!-- SEMESTRAL (oculto 2026-12-03: no hay producto semestral en el catálogo de pagos) -->
+            <label class="hidden cursor-pointer bg-white rounded-2xl border border-slate-200 p-5 space-y-3 relative hover:border-slate-300 transition">
               <input type="radio" name="billingPeriod" value="semestral" onchange="actualizarCalculoPeriodo()" class="absolute top-4 right-4 text-blue-600 focus:ring-blue-500">
               <span class="bg-blue-100 text-blue-800 text-[10px] font-black uppercase px-2 py-0.5 rounded-full">15% Ahorro</span>
               <div>
@@ -10727,11 +10724,39 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
       }
     }
 
+    function notifyNewOrder(order) {
+      if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+      const label = order?.table || (order?.type === 'delivery' ? 'Delivery' : 'Salón');
+      const title = `🔔 Nuevo pedido ${order?.id || ''} (${label})`;
+      const body = `${order?.customer || 'Cliente'} · $${Number(order?.total || 0).toLocaleString('es-CL')}`;
+      try {
+        if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.ready.then((reg) => {
+            reg.showNotification(title, {
+              body,
+              icon: '/assets/zokify-avatar.png',
+              tag: `panel-${order?.docId || order?.id || Date.now()}`,
+              renotify: true,
+            }).catch(() => new Notification(title, { body, icon: '/assets/zokify-avatar.png' }));
+          });
+        } else {
+          new Notification(title, { body, icon: '/assets/zokify-avatar.png' });
+        }
+      } catch (e) {
+        console.warn('No se pudo mostrar notificación de pedido:', e);
+      }
+    }
+
     function toggleAudio() {
       audioEnabled = !audioEnabled;
       document.getElementById('soundIcon').textContent = audioEnabled ? '🔔' : '🔕';
       document.getElementById('soundLabel').textContent = audioEnabled ? 'Sonido ON' : 'Silencio';
-      if (audioEnabled) playKitchenChime();
+      if (audioEnabled) {
+        playKitchenChime();
+        if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+          Notification.requestPermission().catch(() => {});
+        }
+      }
     }
 
     function toggleFullscreen() {
@@ -11566,6 +11591,7 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
           localStorage.setItem('sokify_restaurant_name', dynName);
         }
         syncUserProfileAndRestaurantUI(dynName, dynEmail, dynPlan);
+        evaluarVigenciaPlan(snap.exists ? data : null);
         currentStoreOpen = window.calcularAbiertoAhora(data) && !data.pausaManual;
         const pausado = !!data.pausaManual;
 
@@ -11716,7 +11742,10 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
         if (hasNewOrder && prevIds.size > 0) {
           playKitchenChime();
           const newest = pedidos.find(p => !prevIds.has(p.docId));
-          if (newest) onNuevoPedidoEntrante(newest);
+          if (newest) {
+            notifyNewOrder(newest);
+            onNuevoPedidoEntrante(newest);
+          }
         }
 
         renderVentas();
@@ -21792,6 +21821,69 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
       mostrarNotificacion('👥 Conectando con la comunidad VIP de Zokify Partners...', 'success');
     }
 
+    // =========================================================================
+    // VIGENCIA DEL PLAN (2026-12-03): trial de 30 días desde el registro; luego se exige
+    // un pago activo (estado 'activo' + paidUntil futuro, escritos solo por api/pago.ts).
+    // =========================================================================
+    const VIGENCIA_TRIAL_DIAS = 30;
+    // Locales creados antes de esta regla sin fecha de trial: gracia hasta esta fecha.
+    const VIGENCIA_GRACIA_LEGADO_MS = Date.parse('2027-01-03T23:59:59-03:00');
+    const ZOKIFY_SOPORTE_WA = '56990387414';
+
+    function vigenciaAMs(v) {
+      if (!v) return NaN;
+      if (typeof v.toMillis === 'function') return v.toMillis();
+      if (typeof v.seconds === 'number') return v.seconds * 1000;
+      return Date.parse(String(v));
+    }
+
+    function calcularVigenciaPlan(data) {
+      const ahora = Date.now();
+      const pagadoHasta = vigenciaAMs(data.paidUntil);
+      if (data.estado === 'activo' && pagadoHasta > ahora) {
+        return { acceso: true, tipo: 'pagado', venceMs: pagadoHasta };
+      }
+      let finTrial = vigenciaAMs(data.trialEndsAt);
+      if (!Number.isFinite(finTrial)) {
+        const creado = vigenciaAMs(data.fechaCreacion);
+        finTrial = Number.isFinite(creado) ? creado + VIGENCIA_TRIAL_DIAS * 86400000 : VIGENCIA_GRACIA_LEGADO_MS;
+      }
+      if (finTrial > ahora) return { acceso: true, tipo: 'trial', venceMs: finTrial };
+      return { acceso: false, tipo: Number.isFinite(pagadoHasta) ? 'pago_vencido' : 'trial_vencido', venceMs: Math.max(finTrial, pagadoHasta || 0) };
+    }
+
+    function evaluarVigenciaPlan(data) {
+      if (!data) return; // documento aún no cargado: no bloquear por falta de datos
+      const email = (firebase.auth().currentUser && firebase.auth().currentUser.email) || '';
+      if (email === 'contacto@zokify.app') return; // cuenta administradora
+      const v = calcularVigenciaPlan(data);
+      let overlay = document.getElementById('overlayPlanVencido');
+      if (v.acceso) {
+        if (overlay) overlay.remove();
+        const diasRestantes = Math.ceil((v.venceMs - Date.now()) / 86400000);
+        if (v.tipo === 'trial' && diasRestantes <= 5 && !sessionStorage.getItem('zk_aviso_trial')) {
+          sessionStorage.setItem('zk_aviso_trial', '1');
+          mostrarNotificacion(`⏳ Te quedan ${diasRestantes} día(s) de prueba gratis. Elige tu plan para no perder el acceso.`, 'warning');
+        }
+        return;
+      }
+      if (overlay) return;
+      const titulo = v.tipo === 'pago_vencido' ? 'Tu plan venció' : 'Terminó tu prueba gratis de 30 días';
+      overlay = document.createElement('div');
+      overlay.id = 'overlayPlanVencido';
+      overlay.className = 'fixed inset-0 z-40 bg-slate-900/90 backdrop-blur-sm flex items-center justify-center p-4';
+      overlay.innerHTML = `
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
+          <div class="text-4xl">🔒</div>
+          <h2 class="text-xl font-black text-slate-900">${titulo}</h2>
+          <p class="text-sm text-slate-600">Tus datos, carta y pedidos están guardados. Elige un plan para seguir usando Zokify desde $5.900 al mes.</p>
+          <button type="button" onclick="abrirModalPlanes()" class="w-full py-3 rounded-xl font-black text-sm bg-purple-600 hover:bg-purple-700 text-white">Ver planes</button>
+          <a href="https://wa.me/${ZOKIFY_SOPORTE_WA}?text=${encodeURIComponent('Hola, quiero activar mi plan de Zokify')}" target="_blank" rel="noopener" class="block text-xs font-bold text-emerald-700 hover:underline">¿Dudas? Escríbenos por WhatsApp</a>
+          <button type="button" onclick="cerrarSesionUsuario()" class="text-[11px] text-slate-400 hover:text-slate-600">Cerrar sesión</button>
+        </div>`;
+      document.body.appendChild(overlay);
+    }
+
     function activarTrialTresMeses() {
       cerrarModalPlanes();
       const planTrial = 'Trial 90 Días Premium (Activo)';
@@ -23039,7 +23131,7 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
       if (periodo === 'anual') {
         meses = 12;
         precioBasePorMes = planSeleccionado.precioMensual;
-        const exactAnnual = planSeleccionado.precioOriginal === 5900 ? 39900 : planSeleccionado.precioOriginal === 15900 ? 69900 : planSeleccionado.precioOriginal === 24900 ? 119900 : precioBasePorMes * 12;
+        const exactAnnual = planSeleccionado.precioOriginal === 5900 ? 59000 : planSeleccionado.precioOriginal === 15900 ? 159000 : planSeleccionado.precioOriginal === 24900 ? 249000 : precioBasePorMes * 12;
         const ahorroTotal = (planSeleccionado.precioOriginal * 12) - exactAnnual;
         textoAhorro = `Ahorras $ ${ahorroTotal.toLocaleString('es-CL')} con el pago anual`;
       } else if (periodo === 'semestral') {
@@ -23050,11 +23142,11 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
       } else {
         meses = 1;
         precioBasePorMes = planSeleccionado.precioOriginal;
-        textoAhorro = 'Facturación mensual sin permanencia (primeros 3 meses $0)';
+        textoAhorro = 'Facturación mensual sin permanencia';
       }
       
       let subtotal = periodo === 'anual'
-        ? (planSeleccionado.precioOriginal === 5900 ? 39900 : planSeleccionado.precioOriginal === 15900 ? 69900 : planSeleccionado.precioOriginal === 24900 ? 119900 : precioBasePorMes * 12)
+        ? (planSeleccionado.precioOriginal === 5900 ? 59000 : planSeleccionado.precioOriginal === 15900 ? 159000 : planSeleccionado.precioOriginal === 24900 ? 249000 : precioBasePorMes * 12)
         : precioBasePorMes * meses;
       let totalFinal = subtotal;
 
@@ -23166,15 +23258,14 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
       const periodo = planSeleccionado.periodo || 'anual';
       const isAnual = planName.includes('anual') || periodo === 'anual';
       
-      let itemId = 'sokify-mensual';
+      // Planes vigentes (2026-12-03): Esencial, Avanzado y Pro. El Básico se eliminó del catálogo.
+      let itemId;
       if (planName.includes('esencial')) {
         itemId = isAnual ? 'sokify-esencial-anual' : 'sokify-esencial-mensual';
       } else if (planName.includes('pro')) {
         itemId = isAnual ? 'sokify-pro-anual' : 'sokify-pro-mensual';
-      } else if (isAnual) {
-        itemId = planName.includes('ia') ? 'sokify-anual-ia' : 'sokify-anual';
       } else {
-        itemId = 'sokify-mensual';
+        itemId = isAnual ? 'sokify-avanzado-anual' : 'sokify-avanzado-mensual';
       }
 
       // Metodo de pago seleccionado (webpay, card, paypal, transfer)
