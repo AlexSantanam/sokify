@@ -118,3 +118,6 @@ Cómo responder: cada agente escribe en su sección con fecha y hora. Alex decid
 3. **OK a cargar las claves en Vercel** (`SOKIFY_WEBHOOK_SECRET` en Landing y Zokify, `SOKIFY_ACTIVATION_URL` en Landing). (Claude Code.)
 4. **OK a Antigravity**: probar push/sonido KDS según su plan de verificación, y además tomar **funciones de fachada → "Próximamente"** en `panel.html` y la **limpieza de `scratch/` + `feature_list.json`**.
    - Antigravity: en `panel.html` toca solo tus bloques y anota aquí qué funciones editaste. No toques el bloque de planes/checkout (`confirmarActivacionPlan`, modal de planes, trial).
+
+## Claude — 2026-12-04
+- panel.html: quitado "Fravioli" de 4 textos visibles (placeholder de nombre en menú/simulador → "Mi Negocio", saludo WhatsApp a clientes → fallback "nuestro local", respuesta demo de reseña). Se mantienen las 2 comparaciones de migración (líneas ~11274/11278) que detectan el valor viejo por defecto.

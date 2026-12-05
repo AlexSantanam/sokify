@@ -1721,7 +1721,7 @@
 
                 <div>
                   <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Negocio</span>
-                  <h2 id="menuNegocioNombre" class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">Fravioli, Street Food</h2>
+                  <h2 id="menuNegocioNombre" class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">Mi Negocio</h2>
                   <span class="text-[11px] font-mono text-slate-400" id="menuSlugPreview">carta-online/zokify</span>
                 </div>
               </div>
@@ -2031,7 +2031,7 @@
                         <div id="simLogo" class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-lg shadow-inner overflow-hidden shrink-0">
                           🍔
                         </div>
-                        <span id="simNombreTop" class="font-bold text-xs text-white truncate max-w-[110px]">Fravioli</span>
+                        <span id="simNombreTop" class="font-bold text-xs text-white truncate max-w-[110px]">Mi Negocio</span>
                       </div>
 
                       <div class="flex items-center gap-1.5 shrink-0">
@@ -18641,7 +18641,7 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
       const telLimpio = window.normalizarTelefono ? window.normalizarTelefono(c.telefono) : (c.telefono || '').replace(/\D/g, '');
       const btnWa = document.getElementById('btnCliDetalleWhatsApp');
       if (btnWa) {
-        btnWa.href = `https://wa.me/${telLimpio}?text=${encodeURIComponent(`¡Hola ${c.nombre}! Te saludamos de ${CFG.nombre || 'Fravioli'} 🍔`)}`;
+        btnWa.href = `https://wa.me/${telLimpio}?text=${encodeURIComponent(`¡Hola ${c.nombre}! Te saludamos de ${CFG.nombre || 'nuestro local'} 🍔`)}`;
       }
 
       document.getElementById('modalDetalleCliente').classList.remove('hidden');
@@ -19392,7 +19392,7 @@ curl -X POST "https://api.zokify.app/v1/pedidos" \
         estrellas: 5,
         tiempo: 'hace 2 días',
         texto: '¡Increíble la hamburguesa trufada y las papas rústicas! Llegó súper rápido y caliente. 10/10.',
-        respuesta: '¡Muchísimas gracias por tu visita Camila! Nos alegra un montón que disfrutaras la trufada. ¡Te esperamos pronto en Fravioli!'
+        respuesta: '¡Muchísimas gracias por tu visita Camila! Nos alegra un montón que disfrutaras la trufada. ¡Te esperamos pronto!'
       },
       {
         id: 'rev-2',
