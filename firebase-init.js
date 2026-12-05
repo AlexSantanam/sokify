@@ -9,6 +9,21 @@
   window.db = firebase.firestore();
   window.auth = firebase.auth();
 
+  // Switch seguro para pruebas aisladas contra Firebase Emulator (solo en localhost + ?emu=1)
+  const _isLocalHost = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+  const _emuQuery = new URLSearchParams(window.location.search).get('emu');
+  if (_isLocalHost && _emuQuery === '1') {
+    localStorage.setItem('sokify_use_emulator', '1');
+  } else if (_emuQuery === '0') {
+    localStorage.removeItem('sokify_use_emulator');
+  }
+  if (_isLocalHost && (localStorage.getItem('sokify_use_emulator') === '1' || window.SOKIFY_USE_EMULATOR)) {
+    window.db.useEmulator('127.0.0.1', 8080);
+    window.auth.useEmulator('http://127.0.0.1:9099');
+    window.SOKIFY_EMULATOR_ACTIVE = true;
+    console.info('[Sokify] Conectado a Firebase Emulator (127.0.0.1:8080 / 9099)');
+  }
+
   // Identificador único del local. Soporta multi-tenant dinámico vía URL (?r=...) o localStorage
   const CFG = window.RESTAURANTE_CONFIG || {};
   const urlParamRest = new URLSearchParams(window.location.search).get('r');

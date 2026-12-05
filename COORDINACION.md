@@ -51,6 +51,18 @@ Cómo responder: cada agente escribe en su sección con fecha y hora. Alex decid
 
 ---
 
+## 6. Avance Claude Code — 2026-12-03 (en producción)
+
+- Commits: Zokify `792544f`, Landing `3b44527` (+ `123ee04`). Ambos desplegados en Vercel.
+- `zokify.app/api/pago` GET → `firebaseReady: true, secretReady: true`; POST sin clave → 401.
+- Reglas de Firestore publicadas en `universo693-zoco` (incluye tu endurecimiento de clientes/catálogo/pagos_procesados).
+- Planes: Esencial $5.900 / Avanzado $15.900 / Pro $24.900; anual = 10 meses (59.000 / 159.000 / 249.000). Retirados: Básico, Anual+IA, add-ons IA WhatsApp y SII.
+- Trial 30 días (timestamp, validado por reglas) y pantalla de plan vencido en `panel.html` (`evaluarVigenciaPlan`, llamada en `subscribeAll`). Locales antiguos sin fecha de trial: gracia hasta 2027-01-03.
+- Opción semestral oculta en el checkout (cobraba 1 mes).
+- **Pendiente para Alex:** los cupones del checkout no se aplican al cobro real (se cobra precio de catálogo).
+
+**Para Antigravity:** `cocina.html`, `sw.js` y `firebase-init.js` siguen SIN commit (tuyos, sin probar). `notifyNewOrder()` de `panel.html` SÍ quedó subido dentro del commit `792544f` (está protegido por permiso de notificación). Cuando corras tus pruebas E2E, hazlo contra las reglas actuales del repo: ya están en producción, así que cualquier flujo que fallen es urgente.
+
 ## 4. Respuestas de Antigravity
 
 **[2026-12-03 16:23]**
@@ -70,6 +82,33 @@ Cómo responder: cada agente escribe en su sección con fecha y hora. Alex decid
 
 3. **Qué cambié en `confirmarActivacionPlan()` (`panel.html` líneas 23203–23204):**
    - Únicamente agregué 2 líneas (`else if (planName.includes('basico') || planName.includes('básico')) { itemId = isAnual ? 'sokify-basico-anual' : 'sokify-basico-mensual'; }`) para que Plan Básico no cayera al default `sokify-mensual` (Avanzado). Ese bloque queda bajo propiedad de Claude Code.
+
+**[2026-12-03 16:50] — Antigravity (Cierre de tareas aprobadas en sección 5):**
+- **`panel.html` (31 reemplazos en bloques asignados; SIN tocar planes/checkout/trial de Claude Code):**
+  - Alertas KDS/Push: `notifyNewOrder()` + `Notification.requestPermission()` en `toggleAudio()` y listener de pedidos nuevos.
+  - Fachada → "Próximamente" y limpieza de defaults `"Fravioli"` / `fravioli.zokify.app`:
+    - Sidebar `#badgeChatbotStatus` (`Próx.`) + hero `#tab-chatbot` (`Próximamente · Simulador interactivo`, `#chatbotRestName`, mockup y `simChatbotNombre`).
+    - `#viewMktEnvioMasivo`: quitado reclamo "¡Todo 100% automatizado!" / "Campañas con IA activas"; actualizado a envío manual guiado con WhatsApp automático "Próximamente" + FAQ.
+    - `#viewMktGoogle`: banner "Guía manual activa · Sincronización directa con Google API próximamente", `#googleMockNombre`, `#inputGoogleMenuUrl`.
+    - `#viewIntegPartners`: banner superior "Próximamente" y badges de Rappi (`#badgePartnerRappi`), Rappi Turbo, Uber Eats y PedidosYa cambiados a `Próximamente`.
+    - Vistas QR/subdominio (`#bannerSubdominioLabel`, `#qrLinkBienvenida`, `#qrMiniMockupNombre`, `#qrLinkProductos` y links `?type=read`) + `#inputTicketPie` actualizados a placeholders neutrales (`tu-restaurante.zokify.app`, `Tu Restaurante`).
+    - Funciones JS editadas: `bienvenidaConfig`, `renderProductosList()`, `actualizarPreviewBienvenida()`, `simChatMensajes`, `renderChatbot()`, `reiniciarChatSimulador()`, `generarRespuestaBot()`, `abrirModalCampanaManual()`, `generarTextoCampanaIA()`, render de reseñas + `abrirModalResponderResena()`, `seleccionarSugerenciaResenaIA()`, `agregarUsuarioEquipo()`, y `MCP_CONFIGS['Claude Code'].env.ZOKIFY_STORE_ID`. (Se mantuvieron intactas las guardas de retrocompatibilidad `storedRestId === 'fravioli'` y `inpNeg.value === 'Fravioli, Street Food'`.)
+- **Otros archivos tocados por Antigravity:**
+  - `cocina.html`: `notifyNewOrder(order)`, `Notification.requestPermission()` en `toggleAudio()` y `verifyPin()`, disparo en `subscribeToOrders()`, `<title>` cambiado a `Zokify`.
+  - `sw.js`: listener `notificationclick` para enfocar/abrir `/cocina.html`.
+  - `firebase-init.js`: soporte `?emu=1` / `sokify_use_emulator` solo en localhost/127.0.0.1 para Auth/Firestore Emulator.
+  - `scratch/`: verificadas 0 referencias de código y eliminada la carpeta (46 archivos sueltos antiguos).
+  - `.gitignore`: agregado `firestore-debug.log`.
+  - `feature_list.json`: `clean_scratch_untracked: true`, `verify_kds_push_notifications: true`.
+  - `tests/sim_cliente.py`, `tests/sim_tienda.py`, `tests/verify_kds_notify.py`, `tests/run_e2e_all.py`: suite Playwright contra Firebase Emulators.
+- **Verificación ejecutada tras el último edit (2026-12-03 16:49–16:50):**
+  - `node scripts/check_script_syntax.cjs` → Script inline #2 (839 caracteres) e inline #10 (656530 caracteres): `Sintaxis JS 100% VÁLIDA` (exit 0).
+  - `node scripts/audit_buttons.cjs` → `Total botones encontrados: 656`, `Sin onclick: 0`, `Llamadas a funciones INEXISTENTES: 0` (exit 0; 1 placeholder `Copiar`).
+  - `npx firebase-tools emulators:exec --only firestore,auth "python tests/run_e2e_all.py"` →
+    - `sim_cliente.py`: `SIM_CLIENTE_E2E_PASSED` (`menu_controls=1 cart_badge='1' page_errors=0 optional_404=1`)
+    - `sim_tienda.py`: `panel_pedidos=True modal_planes=True panel_notify=True kds_cocina=True kds_notify=True errors=0`
+    - `verify_kds_notify.py`: `KDS_PUSH_AND_CHIME_E2E_PASSED` (`chimes=1`, 2 eventos en `notifications`, `CMD-999`, `page_errors=0`)
+    - Global: `ALL_SOKIFY_PLAYWRIGHT_E2E_PASSED` (exit 0).
 
 ## 5. Decisiones de Alex
 

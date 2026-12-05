@@ -1,0 +1,46 @@
+{
+  "project": "Sokify",
+  "goal": "Cerrar el 20% restante para lanzamiento comercial del Plan Básico ($29.900 CLP)",
+  "features": [
+    {
+      "id": "syntax_check_panel",
+      "description": "Sintaxis JavaScript válida en panel.html (verificado con scripts/check_script_syntax.cjs)",
+      "passes": true
+    },
+    {
+      "id": "button_audit_core",
+      "description": "657 botones del panel con handlers existentes (scripts/audit_buttons.cjs)",
+      "passes": true
+    },
+    {
+      "id": "fix_copiar_placeholder",
+      "description": "Completar el callback mostrarNotificacion en el botón 'Copiar' de panel.html (verificado en línea 556: ya tiene '📋 Link de tu panel copiado')",
+      "passes": true
+    },
+    {
+      "id": "clean_scratch_untracked",
+      "description": "Revisar/limpiar carpeta scratch/ para mantener el repo listo para producción",
+      "passes": true
+    },
+    {
+      "id": "audit_firestore_rules",
+      "description": "Auditar firestore.rules contra lecturas/escrituras no autorizadas o escalación de roles (verificado en Firebase Firestore Emulator con tests/rules.test.mjs)",
+      "passes": true
+    },
+    {
+      "id": "verify_api_pago_plan_basico",
+      "description": "Validar flujo completo de cobro y activación automática del Plan Básico ($29.900 CLP) en api/pago.ts y planes.html",
+      "passes": false
+    },
+    {
+      "id": "verify_kds_push_notifications",
+      "description": "Verificar notificaciones Push (sw.js / FCM) y alerta sonora en cocina.html y panel.html",
+      "passes": true
+    },
+    {
+      "id": "connect_sokify_lead_n8n_delivery",
+      "description": "Conectar el webhook /webhook/sokify-lead de n8n con envío real por Resend o WhatsApp Business",
+      "passes": false
+    }
+  ]
+}

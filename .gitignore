@@ -27,3 +27,5 @@ desktop.ini
 
 .env
 .vercel
+
+firestore-debug.log

@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="assets/zokify-avatar.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pantalla de Cocina & KDS · Fravioli, Street Food</title>
+  <title>Pantalla de Cocina & KDS · Zokify</title>
   <meta name="robots" content="noindex, nofollow" />
   
   <meta name="theme-color" content="#F7F6FB" />
@@ -395,11 +395,39 @@
       }
     }
 
+    function notifyNewOrder(order) {
+      if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+      const label = order?.table || (order?.type === 'delivery' ? 'Delivery' : 'Salón');
+      const title = `🔥 Nuevo pedido ${order?.id || ''} (${label})`;
+      const body = `${order?.customer || 'Comensal'} · $${Number(order?.total || 0).toLocaleString('es-CL')}`;
+      try {
+        if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.ready.then((reg) => {
+            reg.showNotification(title, {
+              body,
+              icon: '/assets/zokify-avatar.png',
+              tag: `kds-${order?.docId || order?.id || Date.now()}`,
+              renotify: true,
+            }).catch(() => new Notification(title, { body, icon: '/assets/zokify-avatar.png' }));
+          });
+        } else {
+          new Notification(title, { body, icon: '/assets/zokify-avatar.png' });
+        }
+      } catch (e) {
+        console.warn('No se pudo mostrar notificación KDS:', e);
+      }
+    }
+
     function toggleAudio() {
       audioEnabled = !audioEnabled;
       document.getElementById('soundIcon').textContent = audioEnabled ? '🔔' : '🔕';
       document.getElementById('soundLabel').textContent = audioEnabled ? 'Audio Activo' : 'Silenciado';
-      if (audioEnabled) playKitchenChime();
+      if (audioEnabled) {
+        playKitchenChime();
+        if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+          Notification.requestPermission().catch(() => {});
+        }
+      }
     }
   </script>
 
@@ -492,6 +520,9 @@
       if (acceptedPins.includes(enteredPin)) {
         sessionStorage.setItem('kds_pin_unlocked_' + window.RESTAURANT_ID, 'true');
         if (typeof playKitchenChime === 'function') playKitchenChime();
+        if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+          Notification.requestPermission().catch(() => {});
+        }
         const gate = document.getElementById('loginGate');
         if (gate) gate.classList.add('hidden');
         subscribeToOrders();
@@ -629,7 +660,11 @@
         });
 
         knownOrderIds = nextIds;
-        if (hasNewOrder && prevIds.size > 0) playKitchenChime();
+        if (hasNewOrder && prevIds.size > 0) {
+          playKitchenChime();
+          const newest = orders.find(o => o.status === 'nuevo' && !prevIds.has(o.docId));
+          if (newest) notifyNewOrder(newest);
+        }
         renderBoard();
       }, (err) => {
         console.warn('Fallback onSnapshot sin orderBy para KDS:', err);
